@@ -1,0 +1,248 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Famget SMK Ki Hajar Dewantara</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: kop acara hijau pinus di atas, ringkasan angka, lalu daftar guru dengan stepper jumlah keluarga */
+:root{
+  --bg:#edf3fa; --surface:#ffffff; --fg:#0f1f3a; --muted:#566a85; --line:#d2dfee;
+  --navy:#133572; --navy-fg:#f1f6ff; --sky:#37aee6; --amber:#f28c28; --amber-bg:#ffe8cf; --amber-fg:#7a3a00;
+  --ok:#1f7a4d; --ok-bg:#dcf2e5; --warn-bg:#fdecd2; --danger:#b3382c;
+  --font-head:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1526; --surface:#13233c; --fg:#e6eefb; --muted:#93a6c4; --line:#243a5c;
+  --navy:#0c2150; --navy-fg:#eaf2ff; --sky:#5bc0f0; --amber:#f59a3a; --amber-bg:#3a2410; --amber-fg:#ffc58a;
+  --ok:#6fd49c; --ok-bg:#17402b; --warn-bg:#3a2b12; --danger:#f08a7e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1526; --surface:#13233c; --fg:#e6eefb; --muted:#93a6c4; --line:#243a5c;
+  --navy:#0c2150; --navy-fg:#eaf2ff; --sky:#5bc0f0; --amber:#f59a3a; --amber-bg:#3a2410; --amber-fg:#ffc58a;
+  --ok:#6fd49c; --ok-bg:#17402b; --warn-bg:#3a2b12; --danger:#f08a7e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy) 62%,color-mix(in srgb,var(--navy) 70%,var(--sky)) 100%);color:var(--navy-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 18px rgba(0,0,0,.3);flex:none}
+.brand-text{min-width:0;flex:1 1 220px}
+.eyebrow{font:600 12px var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{font:700 clamp(26px,7vw,38px)/1.1 var(--font-head);margin:6px 0 0;text-wrap:balance}
+.sub{margin:16px 0 0;opacity:.88;max-width:52ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px}
+.chip b{font-family:var(--font-head)}
+.count{background:var(--amber);color:#2b1d00;font-weight:600}
+main{padding-block:20px 48px;display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.stat .n{font:700 26px/1.1 var(--font-head);font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted)}
+.stat.big{background:var(--amber-bg);border-color:transparent}
+.stat.big .n{color:var(--amber-fg)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.progress{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;color:var(--muted);font:600 13px var(--font-body);padding:7px 12px;border-radius:7px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--navy-fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 13px var(--font-body);padding:9px 14px;border-radius:9px;cursor:pointer}
+.btn.primary{background:var(--navy);color:var(--navy-fg);border-color:var(--navy)}
+.btn.danger{color:var(--danger)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li.row.done{border-left:4px solid var(--ok)}
+.no{font:600 13px var(--font-head);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.name{min-width:0}
+.name input{width:100%;border:0;background:none;color:var(--fg);font:600 16px var(--font-head);padding:2px 0;text-overflow:ellipsis}
+.status{font-size:12px;color:var(--muted)}
+.status.ok{color:var(--ok)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 18px var(--font-head);cursor:pointer}
+.step button.plus{background:var(--navy);color:var(--navy-fg);border-color:var(--navy)}
+.step .val{min-width:30px;text-align:center;font:700 20px var(--font-head);font-variant-numeric:tabular-nums}
+.step .val.empty{color:var(--muted);font-weight:500}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:12px;padding:4px 0;text-align:left}
+.del.sure{color:var(--danger);font-weight:700}
+.add{display:flex;gap:8px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:9px;padding:10px 12px;font:15px var(--font-body)}
+.note{font-size:12px;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+.empty-list{text-align:center;color:var(--muted);padding:24px 0}
+textarea.fallback{width:100%;height:160px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--fg);padding:8px}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+<header class="hero"><div class="wrap">
+  <div class="brand">
+    <img class="logo" src="logo.png" alt="Logo SMK Ki Hajar Dewantara" width="84" height="84">
+    <div class="brand-text">
+      <div class="eyebrow">Famget · Jambe, Kab. Tangerang</div>
+      <h1>Family Gathering SMK Ki Hajar Dewantara</h1>
+    </div>
+  </div>
+  <p class="sub">Mempererat silaturahmi dan mensinergikan yayasan, guru, dan tendik. Banyak game seru dan doorprize.</p>
+  <div class="facts">
+    <span class="chip"><b>Selasa–Rabu</b>, 15–16 Desember 2026</span>
+    <span class="chip">📍 Villa Puncak</span>
+    <span class="chip count" id="countdown"></span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Ringkasan">
+    <div class="stat"><div class="n" id="sTotal">0</div><div class="l">Guru &amp; tendik</div></div>
+    <div class="stat"><div class="n" id="sDone">0</div><div class="l">Sudah isi</div></div>
+    <div class="stat"><div class="n" id="sFam">0</div><div class="l">Keluarga dibawa</div></div>
+    <div class="stat big"><div class="n" id="sAll">0</div><div class="l">Total peserta</div></div>
+  </section>
+  <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="barText"></span></div>
+
+  <div class="tools">
+    <div class="tabs" role="group" aria-label="Filter">
+      <button data-f="all" aria-pressed="true">Semua</button>
+      <button data-f="todo" aria-pressed="false">Belum isi</button>
+      <button data-f="done" aria-pressed="false">Sudah isi</button>
+    </div>
+    <button class="btn primary" id="copyBtn">Salin rekap WhatsApp</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <form class="add" id="addForm">
+    <input id="newName" placeholder="Tambah nama guru/tendik" autocomplete="off" maxlength="60">
+    <button class="btn" type="submit">Tambah</button>
+  </form>
+
+  <p class="note">Tekan + untuk mengisi jumlah keluarga. Angka 0 berarti datang sendiri. Data tersimpan di perangkat ini, jadi pengurus yang merekap lalu menyalin hasilnya ke grup WhatsApp.</p>
+  <div><button class="btn danger" id="resetBtn">Kosongkan semua isian</button></div>
+  <div id="fallbackBox"></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var KEY='famget-smk-kihajar-v1';
+  var seed=[['Handaya',4],['Mulyono',3],['Alhaz',null],['Ahmad Jalaludin',4],['Ernawati',2],['Tisa Nuranisa',null],['Ananda Safitri',0],['Salsabila',null],['Devi Eka',null],['Beni',null],['Dina',null],['Iroh',null],['Sahid',null],['Erlangga',null],['Kamal',null],['Ardi',null],['Hartadi',null],['Jr. Adul',null],['Azis',null],['Bakti',null]];
+  var state=null, filter='all', pendingDel=null, resetArmed=false;
+  function mk(){return seed.map(function(s,i){return {id:'p'+i,name:s[0],fam:s[1]}})}
+  try{var raw=localStorage.getItem(KEY); if(raw){state=JSON.parse(raw)}}catch(e){}
+  if(!Array.isArray(state)||!state.length){state=mk()}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  var $=function(id){return document.getElementById(id)};
+  var listEl=$('list');
+
+  // hitung mundur dari tanggal acara (WIB)
+  (function(){
+    var now=new Date(); var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var ev=new Date(2026,11,15); var d=Math.round((ev-t)/86400000);
+    $('countdown').textContent= d>1? d+' hari lagi' : d===1? 'Besok berangkat' : d===0||d===-1? 'Acara berlangsung' : 'Acara selesai';
+  })();
+
+  function stats(){
+    var done=state.filter(function(p){return p.fam!==null});
+    var fam=done.reduce(function(a,p){return a+p.fam},0);
+    $('sTotal').textContent=state.length; $('sDone').textContent=done.length;
+    $('sFam').textContent=fam; $('sAll').textContent=state.length+fam;
+    var pct=state.length?Math.round(done.length/state.length*100):0;
+    $('barFill').style.width=pct+'%';
+    $('barText').textContent=done.length+' dari '+state.length+' sudah mengisi ('+pct+'%). Sisa '+(state.length-done.length)+' orang.';
+  }
+
+  function render(){
+    listEl.textContent='';
+    var shown=0;
+    state.forEach(function(p,i){
+      var isDone=p.fam!==null;
+      if(filter==='todo'&&isDone)return; if(filter==='done'&&!isDone)return;
+      shown++;
+      var li=document.createElement('li'); li.className='row'+(isDone?' done':'');
+      var no=document.createElement('div'); no.className='no'; no.textContent=i+1;
+      var nm=document.createElement('div'); nm.className='name';
+      var inp=document.createElement('input'); inp.id='name-'+p.id; inp.value=p.name; inp.setAttribute('aria-label','Nama no. '+(i+1)); inp.maxLength=60;
+      inp.addEventListener('change',function(){var v=inp.value.trim(); if(v){p.name=v;save()}else{inp.value=p.name}});
+      var st=document.createElement('div'); st.className='status'+(isDone?' ok':'');
+      st.textContent=!isDone?'Belum diisi':p.fam===0?'Datang sendiri':'Membawa '+p.fam+' keluarga';
+      var del=document.createElement('button'); del.type='button'; del.className='del'+(pendingDel===p.id?' sure':'');
+      del.textContent=pendingDel===p.id?'Tekan lagi untuk hapus':'Hapus';
+      del.addEventListener('click',function(){
+        if(pendingDel===p.id){state=state.filter(function(x){return x.id!==p.id});pendingDel=null;save();render()}
+        else{pendingDel=p.id;render()}
+      });
+      nm.appendChild(inp); nm.appendChild(st); nm.appendChild(del);
+      var step=document.createElement('div'); step.className='step';
+      var minus=document.createElement('button'); minus.type='button'; minus.textContent='−'; minus.setAttribute('aria-label','Kurangi keluarga '+p.name);
+      var val=document.createElement('span'); val.className='val'+(isDone?'':' empty'); val.textContent=isDone?p.fam:'–';
+      var plus=document.createElement('button'); plus.type='button'; plus.className='plus'; plus.textContent='+'; plus.setAttribute('aria-label','Tambah keluarga '+p.name);
+      minus.addEventListener('click',function(){
+        if(p.fam===null)return; p.fam=p.fam>0?p.fam-1:null; pendingDel=null; save(); render();
+      });
+      plus.addEventListener('click',function(){
+        p.fam=p.fam===null?0:Math.min(p.fam+1,20); pendingDel=null; save(); render();
+      });
+      step.appendChild(minus); step.appendChild(val); step.appendChild(plus);
+      li.appendChild(no); li.appendChild(nm); li.appendChild(step);
+      listEl.appendChild(li);
+    });
+    if(!shown){var e=document.createElement('li'); e.className='empty-list'; e.textContent=filter==='todo'?'Semua sudah mengisi. Alhamdulillah.':'Belum ada data di sini.'; listEl.appendChild(e)}
+    stats();
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      filter=b.dataset.f; pendingDel=null;
+      document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      render();
+    });
+  });
+
+  $('addForm').addEventListener('submit',function(e){
+    e.preventDefault(); var v=$('newName').value.trim(); if(!v)return;
+    state.push({id:'p'+Date.now(),name:v,fam:null}); $('newName').value=''; save(); render();
+    toast(v+' ditambahkan');
+  });
+
+  $('resetBtn').addEventListener('click',function(){
+    var b=$('resetBtn');
+    if(!resetArmed){resetArmed=true;b.textContent='Tekan lagi untuk kosongkan semua';setTimeout(function(){resetArmed=false;b.textContent='Kosongkan semua isian'},4000);return}
+    state.forEach(function(p){p.fam=null}); resetArmed=false; b.textContent='Kosongkan semua isian'; save(); render(); toast('Semua isian dikosongkan');
+  });
+
+  function recap(){
+    var done=state.filter(function(p){return p.fam!==null});
+    var fam=done.reduce(function(a,p){return a+p.fam},0);
+    var L=['*FAMILY GATHERING SMK KI HAJAR DEWANTARA*','Selasa–Rabu, 15–16 Desember 2026','Tempat: Villa Puncak','','*Daftar keluarga yang dibawa:*'];
+    state.forEach(function(p,i){L.push((i+1)+'. '+p.name+' ('+(p.fam===null?'…….':p.fam)+')')});
+    L.push('');
+    L.push('Sudah mengisi: '+done.length+' dari '+state.length);
+    L.push('Total keluarga dibawa: '+fam);
+    L.push('Total peserta: '+(state.length+fam));
+    var todo=state.filter(function(p){return p.fam===null}).map(function(p){return p.name});
+    if(todo.length){L.push('');L.push('Mohon segera diisi: '+todo.join(', '))}
+    L.push('');L.push('Banyak game seru dan doorprize!');
+    return L.join('\n');
+  }
+
+  var tt;
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2200)}
+
+  $('copyBtn').addEventListener('click',function(){
+    var text=recap();
+    function fallback(){
+      var box=$('fallbackBox'); box.textContent='';
+      var ta=document.createElement('textarea'); ta.className='fallback'; ta.id='fallbackText'; ta.value=text; ta.readOnly=true;
+      box.appendChild(ta); ta.focus(); ta.select(); toast('Salin manual dari kotak di bawah');
+    }
+    try{
+      navigator.clipboard.writeText(text).then(function(){toast('Rekap tersalin. Tempel di WhatsApp.')},fallback);
+    }catch(e){fallback()}
+  });
+
+  render();
+})();
+</script>
+
+</body></html>
